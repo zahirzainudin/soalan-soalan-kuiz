@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soalan-Soalan Kuiz • Semakan Kendiri Prasiswazah</title>
+    <!-- Muat turun Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Muat turun fon Plus Jakarta Sans dan Inter dari Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                    colors: {
+                        royal: '#1A45E5',
+                        royalDark: '#1335B8',
+                        softBlue: '#EEF2FF',
+                        coral: '#F0714D',
+                        coralDark: '#D95B38',
+                        coralSoft: '#FFF2EE',
+                        warmYellow: '#FACC15',
+                        bgSoft: '#F4F6FB',
+                        ink: '#0F172A',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Animasi peralihan halus antara skrin */
+        .fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Kesan tekan butang untuk pengalaman telefon yang lebih baik */
+        .btn-press:active {
+            transform: scale(0.98);
+        }
+        /* Gaya kad soalan */
+        .option-card {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+<body class="bg-bgSoft text-ink min-h-screen antialiased flex items-center justify-center p-0 sm:p-6 selection:bg-softBlue selection:text-royal">
+
+    <!-- Bekas Utama Aplikasi (Responsif seperti aplikasi mudah alih moden di desktop & penuh di telefon) -->
+    <main class="w-full max-w-[460px] min-h-screen sm:min-h-[760px] bg-white sm:rounded-[36px] sm:shadow-2xl sm:shadow-slate-300/60 overflow-hidden flex flex-col relative">
+
+        <!-- ======================================================== -->
+        <!-- SKRIN 1: SKRIN UTAMA (MULA)                              -->
+        <!-- ======================================================== -->
+        <section id="screen-start" class="flex-1 flex flex-col justify-between fade-in">
+            
+            <!-- Bahagian Atas: Hero Biru Diraja Pekat (Gaya Reka Bentuk B) -->
+            <div class="bg-royal text-white px-6 sm:px-7 pt-8 pb-9 rounded-b-[36px] shadow-lg shadow-royal/20 relative overflow-hidden">
+                <!-- Hiasan bulatan halus -->
+                <div class="absolute -top-12 -right-12 w-40 h-40 rounded-full bg-white/5 pointer-events-none"></div>
+                <div class="absolute bottom-4 -left-10 w-28 h-28 rounded-full bg-warmYellow/10 pointer-events-none"></div>
+
+                <div class="relative z-10">
+                    <!-- Lencana / Bar Atas Ringkas -->
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/20 backdrop-blur-sm text-[11px] font-bold tracking-wide text-blue-50">
+                        <span class="w-2 h-2 rounded-full bg-warmYellow"></span>
+                        Semakan Kendiri • Prasiswazah
+                    </div>
+
+                    <!-- Tajuk Utama BESAR & Menonjol -->
+                    <h1 class="mt-5 text-[36px] sm:text-[40px] leading-[1.08] font-extrabold tracking-tight text-white">
+                        Soalan-Soalan Kuiz
+                    </h1>
+
+                    <p class="mt-3 text-[15px] leading-relaxed text-blue-100/95">
+                        Kuiz 10 soalan selepas kuliah untuk menyemak kefahaman sebelum sesi tutorial.
+                    </p>
+
+                    <!-- Kad Pratonton Visual Abstrak (Identiti Reka Bentuk B) -->
+                    <div class="mt-7 relative h-[146px] flex items-center justify-center">
+                        <!-- Kad Belakang -->
+                        <div class="absolute w-[84%] h-[108px] bg-white/10 border border-white/15 rounded-2xl -rotate-3 translate-y-2 backdrop-blur-sm"></div>
+                        <!-- Kad Utama Tengah -->
+                        <div class="relative w-[94%] bg-white/15 border border-white/25 rounded-2xl p-4 backdrop-blur-md shadow-sm">
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-coral shadow-sm"></span>
+                                    <span class="text-[11px] font-bold text-white tracking-wide">Pratonton • 10 Soalan</span>
+                                </div>
+                                <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-warmYellow text-slate-900">
+                                    Aneka Pilihan
+                                </span>
+                            </div>
+
+                            <!-- Bar Kemajuan Visual -->
+                            <div class="w-full h-2 bg-white/20 rounded-full overflow-hidden mb-3.5">
+                                <div class="h-full w-3/5 bg-warmYellow rounded-full"></div>
+                            </div>
+
+                            <!-- Garisan Pilihan Abstrak -->
+                            <div class="space-y-2">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-3.5 h-3.5 rounded-full border-2 border-white/60"></div>
+                                    <div class="h-2.5 w-32 bg-white/30 rounded-full"></div>
+                                </div>
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-3.5 h-3.5 rounded-full bg-coral flex items-center justify-center">
+                                        <div class="w-1.5 h-1.5 rounded-full bg-white"></div>
+                                    </div>
+                                    <div class="h-2.5 w-44 bg-white/80 rounded-full"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bahagian Bawah: Metrik & Butang Mula -->
+            <div class="px-6 sm:px-7 pt-7 pb-8 flex-1 flex flex-col justify-between bg-white">
+                <div>
+                    <!-- 3 Petak Metrik Ringkas -->
+                    <div class="grid grid-cols-3 gap-3">
+                        <div class="bg-bgSoft rounded-2xl p-3.5 border border-slate-100 flex flex-col items-center text-center">
+                            <div class="w-9 h-9 rounded-xl bg-softBlue text-royal flex items-center justify-center mb-2">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                                </svg>
+                            </div>
+                            <span class="text-[13px] font-extrabold text-slate-900">10 Soalan</span>
+                            <span class="text-[10px] font-medium text-slate-500 mt-0.5">Kefahaman kuliah</span>
+                        </div>
+
+                        <div class="bg-bgSoft rounded-2xl p-3.5 border border-slate-100 flex flex-col items-center text-center">
+                            <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-500 flex items-center justify-center mb-2">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                            <span class="text-[13px] font-extrabold text-slate-900">1/1 Masa</span>
+                            <span class="text-[10px] font-medium text-slate-500 mt-0.5">Satu setiap masa</span>
+                        </div>
+
+                        <div class="bg-bgSoft rounded-2xl p-3.5 border border-slate-100 flex flex-col items-center text-center">
+                            <div class="w-9 h-9 rounded-xl bg-coralSoft text-coral flex items-center justify-center mb-2">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                            <span class="text-[13px] font-extrabold text-slate-900">Penerangan</span>
+                            <span class="text-[10px] font-medium text-slate-500 mt-0.5">Selepas jawapan</span>
+                        </div>
+                    </div>
+
+                    <!-- Kad Info Tambahan -->
+                    <div class="mt-5 rounded-2xl bg-coralSoft/75 border border-coral/35 p-4 flex items-start gap-3.5">
+                        <div class="w-10 h-10 rounded-xl bg-white text-coral flex items-center justify-center shrink-0 shadow-sm border border-coral/15">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="text-[13.5px] font-extrabold text-slate-900">Anggaran masa: ~8 minit</p>
+                            <p class="text-[12.5px] font-medium text-slate-600 mt-0.5 leading-snug">
+                                Tiada had masa ketat. Anda boleh mengulang kuiz ini bila-bila masa untuk pengukuhan.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Butang Utama Besar: Mula semakan -->
+                <div class="mt-7">
+                    <button id="btn-start" type="button" class="btn-press w-full py-4 px-6 rounded-2xl bg-coral hover:bg-coralDark text-white font-extrabold text-[16px] shadow-lg shadow-coral/30 flex items-center justify-center gap-2 transition-colors">
+                        <span>Mula semakan</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ======================================================== -->
+        <!-- SKRIN 2: SKRIN KUIZ (SATU SOALAN PADA SATU MASA)         -->
+        <!-- ======================================================== -->
+        <section id="screen-quiz" class="hidden flex-1 flex flex-col bg-bgSoft">
+            
+            <!-- Pengepala Kuiz & Bar Kemajuan -->
+            <header class="bg-royal text-white px-6 pt-6 pb-6 rounded-b-[28px] shadow-md shadow-royal/15">
+                <div class="flex items-center justify-between mb-4">
+                    <button id="btn-quit-quiz" type="button" class="text-xs font-bold text-blue-100 hover:text-white flex items-center gap-1.5 py-1 pr-2 transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+                        </svg>
+                        Utama
+                    </button>
+                    <span id="question-counter" class="text-xs font-extrabold tracking-wide bg-white/15 border border-white/20 px-3 py-1 rounded-full">
+                        Soalan 1 / 10
+                    </span>
+                </div>
+
+                <!-- Bar Kemajuan Visual -->
+                <div class="w-full h-2.5 bg-white/20 rounded-full overflow-hidden">
+                    <div id="progress-bar" class="h-full bg-warmYellow rounded-full transition-all duration-300 ease-out" style="width: 10%;"></div>
+                </div>
+                
+                <div class="mt-2.5 flex items-center justify-between text-[11px] font-medium text-blue-100/90">
+                    <span id="question-category">Pemikiran Kritis</span>
+                    <span id="live-score">Skor semasa: 0</span>
+                </div>
+            </header>
+
+            <!-- Kawasan Kandungan Soalan -->
+            <div class="flex-1 px-5 sm:px-6 pt-5 pb-6 flex flex-col overflow-y-auto">
+                
+                <!-- Kad Teks Soalan -->
+                <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-100 mb-5">
+                    <h2 id="question-text" class="text-[17px] sm:text-[18px] leading-snug font-extrabold text-ink">
+                        Memuatkan soalan...
+                    </h2>
+                </div>
+
+                <!-- Senarai Pilihan Jawapan (A, B, C, D) -->
+                <div id="options-container" class="space-y-3">
+                    <!-- Dijana secara dinamik oleh JavaScript -->
+                </div>
+
+                <!-- Kotak Penerangan (Tersembunyi sehingga jawapan dipilih) -->
+                <div id="explanation-box" class="hidden mt-5 rounded-2xl p-4 sm:p-5 border transition-all fade-in">
+                    <div class="flex items-start gap-3">
+                        <div id="explanation-icon" class="w-7 h-7 rounded-full flex items-center justify-center shrink-0 mt-0.5 font-bold text-sm"></div>
+                        <div class="flex-1">
+                            <h3 id="explanation-title" class="text-sm font-extrabold"></h3>
+                            <p id="explanation-text" class="text-[13.5px] leading-relaxed mt-1.5 text-slate-700"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ruang fleksibel untuk menolak butang ke bawah pada skrin tinggi -->
+                <div class="flex-1"></div>
+
+                <!-- Butang Seterusnya / Lihat Markah Akhir -->
+                <div class="mt-6">
+                    <button id="btn-next" type="button" class="hidden btn-press w-full py-4 px-6 rounded-2xl bg-royal hover:bg-royalDark text-white font-extrabold text-[15px] shadow-lg shadow-royal/25 flex items-center justify-center gap-2 transition-colors">
+                        <span id="btn-next-text">Soalan Seterusnya</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                        </svg>
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ======================================================== -->
+        <!-- SKRIN 3: SKRIN KEPUTUSAN / MARKAH AKHIR                  -->
+        <!-- ======================================================== -->
+        <section id="screen-result" class="hidden flex-1 flex flex-col justify-between bg-white fade-in">
+            
+            <!-- Bahagian Atas: Hero Biru dengan Skor Besar -->
+            <div class="bg-royal text-white px-6 sm:px-7 pt-10 pb-10 rounded-b-[36px] text-center relative overflow-hidden shadow-lg shadow-royal/20">
+                <div class="absolute -top-10 -left-10 w-36 h-36 rounded-full bg-white/5 pointer-events-none"></div>
+                <div class="absolute bottom-2 -right-8 w-28 h-28 rounded-full bg-coral/20 pointer-events-none"></div>
+
+                <div class="relative z-10 flex flex-col items-center">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-white/15 border border-white/20 text-[11px] font-bold tracking-wide uppercase mb-5">
+                        Keputusan Semakan Kendiri
+                    </span>
+
+                    <!-- Lencana Skor Bulat Besar -->
+                    <div class="w-36 h-36 rounded-full bg-white/10 border-4 border-warmYellow flex flex-col items-center justify-center shadow-inner mb-5">
+                        <span id="final-score-fraction" class="text-[38px] leading-none font-extrabold text-white">0 / 10</span>
+                        <span id="final-score-percent" class="text-sm font-bold text-warmYellow mt-1.5">0%</span>
+                    </div>
+
+                    <h2 id="result-badge" class="text-2xl font-extrabold tracking-tight text-white">Cemerlang!</h2>
+                    <p id="result-message" class="mt-2 text-[14px] leading-relaxed text-blue-100 max-w-xs">
+                        Mesej motivasi akan dipaparkan di sini.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Bahagian Bawah: Ringkasan & Butang Tindakan -->
+            <div class="px-6 sm:px-7 pt-8 pb-8 flex-1 flex flex-col justify-between">
+                
+                <!-- Ringkasan Betul & Salah -->
+                <div>
+                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-3 text-center">Ringkasan Semakan</h3>
+                    <div class="grid grid-cols-2 gap-3.5">
+                        <div class="bg-emerald-50 border border-emerald-200/80 rounded-2xl p-4 text-center">
+                            <div class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-2">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                                </svg>
+                            </div>
+                            <div id="summary-correct" class="text-2xl font-extrabold text-emerald-700">0</div>
+                            <div class="text-xs font-bold text-emerald-600/90 mt-0.5">Jawapan Betul</div>
+                        </div>
+
+                        <div class="bg-coralSoft border border-coral/30 rounded-2xl p-4 text-center">
+                            <div class="w-8 h-8 rounded-full bg-white text-coral flex items-center justify-center mx-auto mb-2 shadow-sm">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                                </svg>
+                            </div>
+                            <div id="summary-wrong" class="text-2xl font-extrabold text-coralDark">0</div>
+                            <div class="text-xs font-bold text-coral mt-0.5">Perlu Semakan</div>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 p-4 rounded-2xl bg-bgSoft border border-slate-100 text-center">
+                        <p class="text-[13px] font-medium text-slate-600 leading-relaxed">
+                            Tip tutorial: Catatkan topik soalan yang masih mengelirukan untuk dibincangkan bersama pensyarah atau tutor anda.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Butang Ulang Semakan & Kembali ke Utama -->
+                <div class="mt-7 space-y-3">
+                    <button id="btn-restart" type="button" class="btn-press w-full py-4 px-6 rounded-2xl bg-coral hover:bg-coralDark text-white font-extrabold text-[15px] shadow-lg shadow-coral/30 flex items-center justify-center gap-2 transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                        </svg>
+                        <span>Ulang Semakan</span>
+                    </button>
+
+                    <button id="btn-home" type="button" class="btn-press w-full py-3.5 px-6 rounded-2xl bg-bgSoft hover:bg-slate-200/70 text-slate-700 font-bold text-[15px] transition-colors">
+                        Kembali ke Utama
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ======================================================== -->
+    <!-- LOGIK JAVASCRIPT KUIZ                                    -->
+    <!-- ======================================================== -->
+    <script>
+        // Bank Soalan: 10 soalan berkualiti untuk pelajar prasiswazah (Bahasa Melayu)
+        const quizQuestions = [
+            {
+                category: "Kemahiran Akademik",
+                question: "Apakah tujuan utama mengambil nota menggunakan kaedah Cornell semasa kuliah?",
+                options: [
+                    "Menyalin setiap patah perkataan yang disebut oleh pensyarah secara verbatim.",
+                    "Menyusun isi utama, kata kunci, dan ringkasan untuk memudahkan ulang kaji aktif.",
+                    "Menghias buku nota supaya kelihatan lebih kemas sebelum peperiksaan.",
+                    "Menggantikan sepenuhnya keperluan untuk membaca buku teks rujukan."
+                ],
+                answer: 1,
+                explanation: "Kaedah Cornell membahagikan halaman kepada ruang nota, lajur kata kunci/soalan, dan ruang ringkasan di bahagian bawah bagi menggalakkan semakan kendiri dan pemikiran aktif selepas kuliah."
+            },
+            {
+                category: "Pemikiran Kritis",
+                question: "Dalam menilai hujah akademik, apakah yang dimaksudkan dengan 'sumber berwibawa' (credible source)?",
+                options: [
+                    "Artikel yang mempunyai bilangan tanda suka paling banyak di media sosial.",
+                    "Penulisan yang diterbitkan melalui semakan rakan sebaya (peer-reviewed) atau institusi diiktiraf.",
+                    "Mana-mana laman blog peribadi yang ditulis dalam bahasa yang formal.",
+                    "Pendapat umum yang sering dipersetujui oleh rakan sekuliah tanpa data."
+                ],
+                answer: 1,
+                explanation: "Sumber akademik yang berwibawa lazimnya melalui proses semakan rakan sebaya (peer-review), mempunyai penulis yang pakar dalam bidangnya, serta menyertakan rujukan data yang boleh disahkan."
+            },
+            {
+                category: "Kaedah Penyelidikan",
+                question: "Apakah perbezaan paling tepat antara penyelidikan kuantitatif dan kualitatif?",
+                options: [
+                    "Kuantitatif menggunakan data berangka dan statistik, manakala kualitatif meneroka makna dan pengalaman.",
+                    "Kuantitatif hanya boleh dijalankan oleh pelajar sains, manakala kualitatif untuk pelajar sastera.",
+                    "Kualitatif memerlukan sampel ribuan responden, manakala kuantitatif hanya beberapa orang.",
+                    "Tiada perbezaan ketara; kedua-dua istilah tersebut boleh digunakan secara bergantian."
+                ],
+                answer: 0,
+                explanation: "Penyelidikan kuantitatif memfokuskan pengukuran objektif menggunakan data berangka untuk melihat pola atau hubungan, manakala kualitatif mendalami perspektif, konteks, dan fenomena melalui temu bual atau pemerhatian."
+            },
+            {
+                category: "Integriti Akademik",
+                question: "Tindakan mengambil idea daripada artikel jurnal dan menukar beberapa perkataan tanpa meletakkan sitasi dikategorikan sebagai:",
+                options: [
+                    "Parafrasa yang baik dan diterima.",
+                    "Plagiarisme (plagiat).",
+                    "Sintesis literatur yang ringkas.",
+                    "Rujukan silang tidak rasmi."
+                ],
+                answer: 1,
+                explanation: "Walaupun perkataan telah diubah suai, mengambil idea asal penulis lain tanpa memberikan penghargaan atau sitasi yang betul tetap dianggap sebagai plagiarisme."
+            },
+            {
+                category: "Pemikiran Kritis",
+                question: "Apakah kesilapan logik (falasi) yang berlaku apabila seseorang menyerang peribadi penghujah dan bukannya isi hujahnya?",
+                options: [
+                    "Ad Hominem",
+                    "Generalisasi tergesa-gesa",
+                    "Hujah bulat (Circular reasoning)",
+                    "Dilema palsu"
+                ],
+                answer: 0,
+                explanation: "Falasi 'Ad Hominem' berlaku apabila fokus perdebatan dialihkan daripada bukti atau hujah kepada kelemahan, latar belakang, atau peribadi orang yang mengemukakan hujah tersebut."
+            },
+            {
+                category: "Kaedah Penyelidikan",
+                question: "Mengapakah tinjauan literatur (literature review) penting sebelum memulakan kajian baharu?",
+                options: [
+                    "Untuk menyalin semula kesimpulan kajian terdahulu tanpa sebarang analisis.",
+                    "Untuk mengenal pasti jurang kajian (research gap) dan membina asas teori.",
+                    "Untuk memastikan tajuk kajian kita sama sepenuhnya dengan kajian orang lain.",
+                    "Sekadar syarat untuk memanjangkan bilangan muka surat tesis sahaja."
+                ],
+                answer: 1,
+                explanation: "Tinjauan literatur membantu pengkaji memahami apa yang sudah diketahui dalam bidang tersebut, mengelakkan pengulangan kajian yang tidak perlu, dan mengenal pasti jurang ilmu yang boleh diterokai."
+            },
+            {
+                category: "Kemahiran Akademik",
+                question: "Antara berikut, strategi pembelajaran manakah yang paling berkesan untuk ingatan jangka panjang menurut kajian sains kognitif?",
+                options: [
+                    "Membaca semula nota berulang kali pada malam sebelum peperiksaan (cramming).",
+                    "Menggariskan hampir semua ayat dalam buku teks menggunakan pen penyerlah.",
+                    "Latihan pengimbasan aktif (active recall) dan ulang kaji berjarak (spaced repetition).",
+                    "Mendengar rakaman kuliah sambil bermain permainan video."
+                ],
+                answer: 2,
+                explanation: "Active recall (seperti menjawab kuiz semakan kendiri ini!) memaksa otak mengeluarkan maklumat, manakala ulang kaji berjarak mengukuhkan laluan memori secara berperingkat."
+            },
+            {
+                category: "Komunikasi Akademik",
+                question: "Dalam penulisan esei akademik, apakah fungsi utama 'pernyataan tesis' (thesis statement)?",
+                options: [
+                    "Menyatakan hujah atau pendirian utama yang akan dibincangkan dalam keseluruhan esei.",
+                    "Menyenaraikan semua buku rujukan yang digunakan oleh penulis.",
+                    "Memberikan definisi kamus bagi setiap perkataan di dalam tajuk soalan.",
+                    "Menjadi ayat penutup yang meringkaskan markah yang diharapkan."
+                ],
+                answer: 0,
+                explanation: "Pernyataan tesis bertindak sebagai kompas kepada pembaca kerana ia meringkaskan hujah utama atau fokus perbincangan sesuatu esei secara jelas, biasanya di penghujung perenggan pengenalan."
+            },
+            {
+                category: "Kaedah Penyelidikan",
+                question: "Dalam eksperimen saintifik, apakah yang dimaksudkan dengan 'pemboleh ubah dimanipulasi' (independent variable)?",
+                options: [
+                    "Faktor yang diukur sebagai hasil atau kesan daripada eksperimen.",
+                    "Faktor yang sengaja diubah atau diuji oleh pengkaji untuk melihat kesannya.",
+                    "Faktor yang dikekalkan sama sepanjang eksperimen supaya ujian adil.",
+                    "Ralat rawak yang berlaku semasa pengumpulan data."
+                ],
+                answer: 1,
+                explanation: "Pemboleh ubah dimanipulasi (tak bersandar) ialah punca atau faktor yang dikawal/diubah oleh pengkaji untuk menguji kesannya terhadap pemboleh ubah bergerak balas (bersandar)."
+            },
+            {
+                category: "Persediaan Tutorial",
+                question: "Apakah pendekatan terbaik jika anda tidak memahami satu konsep utama selepas tamat kuliah?",
+                options: [
+                    "Mengabaikan konsep tersebut kerana berharap ia tidak keluar dalam peperiksaan.",
+                    "Menunggu sehingga minggu peperiksaan akhir baru mula bertanya.",
+                    "Menyemak nota rujukan dan membawa soalan spesifik ke sesi tutorial.",
+                    "Hanya menyalin jawapan tutorial rakan tanpa memahami langkah penyelesaian."
+                ],
+                answer: 2,
+                explanation: "Sesi tutorial direka khas untuk perbincangan mendalam. Mengenal pasti bahagian yang kurang jelas lebih awal membolehkan anda mengemukakan soalan yang tepat dan mendapat kefahaman kukuh."
+            }
+        ];
+
+        // Pemboleh ubah keadaan (state)
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let hasAnswered = false;
+
+        // Rujukan elemen DOM
+        const screenStart = document.getElementById('screen-start');
+        const screenQuiz = document.getElementById('screen-quiz');
+        const screenResult = document.getElementById('screen-result');
+
+        const btnStart = document.getElementById('btn-start');
+        const btnQuitQuiz = document.getElementById('btn-quit-quiz');
+        const btnNext = document.getElementById('btn-next');
+        const btnNextText = document.getElementById('btn-next-text');
+        const btnRestart = document.getElementById('btn-restart');
+        const btnHome = document.getElementById('btn-home');
+
+        const questionCounter = document.getElementById('question-counter');
+        const questionCategory = document.getElementById('question-category');
+        const liveScore = document.getElementById('live-score');
+        const progressBar = document.getElementById('progress-bar');
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+
+        const explanationBox = document.getElementById('explanation-box');
+        const explanationIcon = document.getElementById('explanation-icon');
+        const explanationTitle = document.getElementById('explanation-title');
+        const explanationText = document.getElementById('explanation-text');
+
+        const finalScoreFraction = document.getElementById('final-score-fraction');
+        const finalScorePercent = document.getElementById('final-score-percent');
+        const resultBadge = document.getElementById('result-badge');
+        const resultMessage = document.getElementById('result-message');
+        const summaryCorrect = document.getElementById('summary-correct');
+        const summaryWrong = document.getElementById('summary-wrong');
+
+        // Fungsi untuk menukar skrin
+        function showScreen(screenToShow) {
+            [screenStart, screenQuiz, screenResult].forEach(screen => {
+                screen.classList.add('hidden');
+            });
+            screenToShow.classList.remove('hidden');
+            // Mulakan semula animasi fade-in
+            screenToShow.classList.remove('fade-in');
+            void screenToShow.offsetWidth; 
+            screenToShow.classList.add('fade-in');
+        }
+
+        // Memulakan atau menetapkan semula kuiz
+        function startQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            hasAnswered = false;
+            showScreen(screenQuiz);
+            renderQuestion();
+        }
+
+        // Memaparkan soalan semasa
+        function renderQuestion() {
+            hasAnswered = false;
+            const currentQ = quizQuestions[currentQuestionIndex];
+            const totalQ = quizQuestions.length;
+
+            // Kemas kini maklumat atas & bar kemajuan
+            questionCounter.textContent = `Soalan ${currentQuestionIndex + 1} / ${totalQ}`;
+            questionCategory.textContent = currentQ.category;
+            liveScore.textContent = `Skor semasa: ${score}`;
+            const progressPercent = ((currentQuestionIndex + 1) / totalQ) * 100;
+            progressBar.style.width = `${progressPercent}%`;
+
+            // Kemas kini teks soalan
+            questionText.textContent = currentQ.question;
+
+            // Sembunyikan kotak penerangan dan butang seterusnya
+            explanationBox.classList.add('hidden');
+            btnNext.classList.add('hidden');
+
+            // Kosongkan dan jana pilihan jawapan (A, B, C, D)
+            optionsContainer.innerHTML = '';
+            const letters = ['A', 'B', 'C', 'D'];
+
+            currentQ.options.forEach((optionText, index) => {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.className = 'option-card w-full text-left bg-white hover:bg-softBlue/60 border-2 border-slate-200/80 hover:border-royal/40 rounded-2xl p-4 flex items-start gap-3.5 shadow-sm btn-press focus:outline-none';
+                button.dataset.index = index;
+
+                button.innerHTML = `
+                    <span class="option-badge w-7 h-7 rounded-xl bg-bgSoft text-slate-700 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5 transition-colors">
+                        ${letters[index]}
+                    </span>
+                    <span class="text-[14.5px] leading-snug font-semibold text-slate-800 flex-1">
+                        ${optionText}
+                    </span>
+                `;
+
+                button.addEventListener('click', () => handleOptionSelect(index, button));
+                optionsContainer.appendChild(button);
+            });
+        }
+
+        // Mengendalikan pemilihan jawapan oleh pengguna
+        function handleOptionSelect(selectedIndex, selectedButton) {
+            if (hasAnswered) return; // Kunci jawapan selepas dipilih
+            hasAnswered = true;
+
+            const currentQ = quizQuestions[currentQuestionIndex];
+            const isCorrect = selectedIndex === currentQ.answer;
+            const allButtons = optionsContainer.querySelectorAll('button');
+
+            // Kemas kini markah jika betul
+            if (isCorrect) {
+                score++;
+                liveScore.textContent = `Skor semasa: ${score}`;
+            }
+
+            // Kunci semua butang dan gayakan jawapan betul / salah
+            allButtons.forEach((btn, idx) => {
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-softBlue/60', 'hover:border-royal/40', 'btn-press');
+                btn.classList.add('cursor-default');
+
+                const badge = btn.querySelector('.option-badge');
+
+                if (idx === currentQ.answer) {
+                    // Tandakan jawapan yang betul dengan warna hijau
+                    btn.classList.remove('border-slate-200/80', 'bg-white');
+                    btn.classList.add('border-emerald-500', 'bg-emerald-50');
+                    badge.classList.remove('bg-bgSoft', 'text-slate-700');
+                    badge.classList.add('bg-emerald-500', 'text-white');
+                    badge.innerHTML = '✓';
+                } else if (idx === selectedIndex && !isCorrect) {
+                    // Tandakan jawapan pilihan pengguna yang salah dengan warna koral/merah
+                    btn.classList.remove('border-slate-200/80', 'bg-white');
+                    btn.classList.add('border-coral', 'bg-coralSoft');
+                    badge.classList.remove('bg-bgSoft', 'text-slate-700');
+                    badge.classList.add('bg-coral', 'text-white');
+                    badge.innerHTML = '✕';
+                } else {
+                    // Malapkan pilihan lain
+                    btn.classList.add('opacity-55');
+                }
+            });
+
+            // Paparkan kotak penerangan
+            explanationBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'bg-coralSoft', 'border-coral/40');
+            explanationIcon.classList.remove('bg-emerald-500', 'text-white', 'bg-coral');
+
+            if (isCorrect) {
+                explanationBox.classList.add('bg-emerald-50', 'border-emerald-200');
+                explanationIcon.classList.add('bg-emerald-500', 'text-white');
+                explanationIcon.textContent = '✓';
+                explanationTitle.textContent = 'Jawapan Tepat!';
+                explanationTitle.className = 'text-sm font-extrabold text-emerald-800';
+            } else {
+                explanationBox.classList.add('bg-coralSoft', 'border-coral/40');
+                explanationIcon.classList.add('bg-coral', 'text-white');
+                explanationIcon.textContent = '!';
+                explanationTitle.textContent = 'Kurang Tepat — Ini Penerangannya';
+                explanationTitle.className = 'text-sm font-extrabold text-coralDark';
+            }
+
+            explanationText.textContent = currentQ.explanation;
+
+            // Tunjukkan butang seterusnya atau lihat markah akhir
+            if (currentQuestionIndex === quizQuestions.length - 1) {
+                btnNextText.textContent = 'Lihat Markah Akhir';
+            } else {
+                btnNextText.textContent = 'Soalan Seterusnya';
+            }
+            btnNext.classList.remove('hidden');
+
+            // Tatal halus ke bawah pada telefon kecil supaya kotak penerangan & butang kelihatan
+            setTimeout(() => {
+                btnNext.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 120);
+        }
+
+        // Memaparkan skrin keputusan akhir
+        function showResults() {
+            const totalQ = quizQuestions.length;
+            const wrongCount = totalQ - score;
+            const percentage = Math.round((score / totalQ) * 100);
+
+            finalScoreFraction.textContent = `${score} / ${totalQ}`;
+            finalScorePercent.textContent = `${percentage}%`;
+            summaryCorrect.textContent = score;
+            summaryWrong.textContent = wrongCount;
+
+            // Mesej motivasi berdasarkan julat markah
+            if (score >= 8) {
+                resultBadge.textContent = 'Cemerlang! 🎉';
+                resultMessage.textContent = 'Kefahaman anda sangat mantap! Anda sudah benar-benar bersedia untuk menyertai sesi tutorial.';
+            } else if (score >= 5) {
+                resultBadge.textContent = 'Usaha yang Baik! 👍';
+                resultMessage.textContent = 'Asas anda sudah baik, cuma beberapa konsep lagi perlu disemak semula sebelum tutorial bermula.';
+            } else {
+                resultBadge.textContent = 'Perlu Ulang Kaji 📚';
+                resultMessage.textContent = 'Jangan risau! Gunakan penerangan kuiz ini dan ulang kaji nota kuliah anda, kemudian cuba sekali lagi.';
+            }
+
+            showScreen(screenResult);
+        }
+
+        // Pendengar acara (Event Listeners)
+        btnStart.addEventListener('click', startQuiz);
+
+        btnQuitQuiz.addEventListener('click', () => {
+            showScreen(screenStart);
+        });
+
+        btnNext.addEventListener('click', () => {
+            if (currentQuestionIndex < quizQuestions.length - 1) {
+                currentQuestionIndex++;
+                renderQuestion();
+            } else {
+                showResults();
+            }
+        });
+
+        btnRestart.addEventListener('click', startQuiz);
+
+        btnHome.addEventListener('click', () => {
+            showScreen(screenStart);
+        });
+    </script>
+</body>
+</html>
